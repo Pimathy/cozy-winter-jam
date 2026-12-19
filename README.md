@@ -1,8 +1,8 @@
-\# Game Jam Project: \[Cozy winter jam](https://pim109.itch.io/)
+# Game Jam Project: [Cozy winter jam](https://pim109.itch.io/)
 
 
 
-\## Overview
+## Overview
 
 The Spring Festival is open!
 
@@ -22,43 +22,43 @@ Can you find them all?
 
 
 
-\## Jam Details
+## Jam Details
 
-\* Game Jam: \[Cozy Winter Jam 2026](https://itch.io/jam/cozy-winter-jam-2026)
+* Game Jam: [Cozy Winter Jam 2026](https://itch.io/jam/cozy-winter-jam-2026)
 
-\* Theme: \*\*Light up the dark\*\*
+* Theme: **Light up the dark**
 
-\* Duration: 3 days
+* Duration: 3 days
 
-\* Date: from December 18th 2026 to December 20rd 2026
-
-
-
-\## Controls
+* Date: from December 18th 2026 to December 20rd 2026
 
 
 
-\## Built With
-
-\* Engine : Godot
-
-\* Languages : GDScript
-
-\* Tools : Ibis Paint
+## Controls
 
 
 
-\## Team
+## Built With
 
-\* Game designer : \[MinaMouse](https://minamouse.itch.io/)
+* Engine : Godot
 
-\* Artist : \[Pim109](https://pim109.itch.io/)
+* Languages : GDScript
 
-\* Composer :  \[MinaMouse](https://minamouse.itch.io/)
-
-\* Developers : \[MinaMouse](https://minamouse.itch.io/), \[Pim109](https://pim109.itch.io/)
+* Tools : Ibis Paint
 
 
 
-\## Screenshots
+## Team
+
+* Game designer : [MinaMouse](https://minamouse.itch.io/)
+
+* Artist : [Pim109](https://pim109.itch.io/)
+
+* Composer :  [MinaMouse](https://minamouse.itch.io/)
+
+* Developers : [MinaMouse](https://minamouse.itch.io/), [Pim109](https://pim109.itch.io/)
+
+
+
+## Screenshots
 
