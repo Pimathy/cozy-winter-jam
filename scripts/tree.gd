@@ -1,13 +1,16 @@
 extends CharacterBody2D
 
+@onready var icon = $AnimatedSprite2D
+
 const MAX_HP = 5
 var hp = MAX_HP
 
 signal tree_death
 
 func _ready():
-	pass # TO DO HEALTH
-	
+	hp = MAX_HP
+	icon.play("state0")
+
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.has_method("die"):
 		hp -= 1
@@ -16,3 +19,19 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 			tree_death.emit()
 		
 		body.die()
+		
+func next_phase():
+	match icon.animation:
+		&"state0":
+			icon.play("state1")
+		&"state1":
+			icon.play("state2")
+		&"state2":
+			icon.play("state3")
+		&"state3":
+			icon.play("state4")
+		_:
+			pass
+
+func reset_life():
+	hp = MAX_HP
