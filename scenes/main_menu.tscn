@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://ptf4qfptnyxy"]
+
+[ext_resource type="Script" uid="uid://esuuycmts385" path="res://scripts/main_menu.gd" id="1_ekxnf"]
+[ext_resource type="PackedScene" uid="uid://d20vvqtokngks" path="res://scenes/options_menu.tscn" id="2_ekxnf"]
+
+[node name="MainMenu" type="Control" unique_id=571709710]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ekxnf")
+options_scene = ExtResource("2_ekxnf")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1441329136]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=524271716]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1885933582]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=219971884]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Cozy Winter Jam"
+
+[node name="Buttons" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1856215740]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="StartButton" type="Button" parent="MarginContainer/VBoxContainer/Buttons" unique_id=2103495088]
+custom_minimum_size = Vector2(400, 45)
+layout_mode = 2
+
+[node name="OptionsButton" type="Button" parent="MarginContainer/VBoxContainer/Buttons" unique_id=509678299]
+custom_minimum_size = Vector2(400, 45)
+layout_mode = 2
+
+[node name="QuitButton" type="Button" parent="MarginContainer/VBoxContainer/Buttons" unique_id=1045134]
+custom_minimum_size = Vector2(400, 45)
+layout_mode = 2
