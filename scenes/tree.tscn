@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://blshvevg6xxm"]
+
+[ext_resource type="Texture2D" uid="uid://ddfgclwf5vaux" path="res://assets/images/tree_sprite.png" id="1_2cic4"]
+[ext_resource type="Script" uid="uid://ddkafkrlx8uru" path="res://scripts/tree.gd" id="1_vplca"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_omb14"]
+atlas = ExtResource("1_2cic4")
+region = Rect2(0, 0, 250, 265)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_874r4"]
+atlas = ExtResource("1_2cic4")
+region = Rect2(250, 0, 250, 265)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvbew"]
+atlas = ExtResource("1_2cic4")
+region = Rect2(500, 0, 250, 265)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gtcl"]
+atlas = ExtResource("1_2cic4")
+region = Rect2(750, 0, 250, 265)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0kve"]
+atlas = ExtResource("1_2cic4")
+region = Rect2(1000, 0, 250, 265)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2i8fu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_omb14")
+}],
+"loop": 1,
+"name": &"state0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_874r4")
+}],
+"loop": 1,
+"name": &"state1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qvbew")
+}],
+"loop": 1,
+"name": &"state2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gtcl")
+}],
+"loop": 1,
+"name": &"state3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0kve")
+}],
+"loop": 1,
+"name": &"state4",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vplca"]
+radius = 51.0
+height = 104.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_viusy"]
+radius = 22.0
+height = 106.0
+
+[node name="Tree" type="CharacterBody2D" unique_id=1598519466]
+script = ExtResource("1_vplca")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1803632011]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_2i8fu")
+animation = &"state0"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=586080431]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1800090887]
+shape = SubResource("CapsuleShape2D_vplca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1193120520]
+position = Vector2(-1, 1)
+shape = SubResource("CapsuleShape2D_viusy")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

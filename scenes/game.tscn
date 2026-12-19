@@ -1,7 +1,43 @@
 [gd_scene format=3 uid="uid://ci56iy28htlco"]
 
-[node name="GameScene" type="Control" unique_id=1830483859]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[ext_resource type="Script" uid="uid://jurdifax5b7x" path="res://scripts/game.gd" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://blshvevg6xxm" path="res://scenes/tree.tscn" id="2_yqjtg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vplca"]
+radius = 391.02045
+
+[sub_resource type="Curve2D" id="Curve2D_yqjtg"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -200, -127, 0, 0, 0, 0, 730, -125, 0, 0, 0, 0, 730, 399, 0, 0, 0, 0, -197, 398, 0, 0, 0, 0, -199, -104, 0, 0, 0, 0, -200, -127)
+}
+point_count = 6
+
+[node name="GameScene" type="Node2D" unique_id=1821509450]
+script = ExtResource("1_uwrxv")
+
+[node name="Tree" parent="." unique_id=155046997 instance=ExtResource("2_yqjtg")]
+position = Vector2(320, 180)
+
+[node name="ShootArea" type="Area2D" parent="." unique_id=827468425]
+unique_name_in_owner = true
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShootArea" unique_id=1370548493]
+position = Vector2(320, 180)
+shape = SubResource("CircleShape2D_vplca")
+
+[node name="Path2D" type="Path2D" parent="." unique_id=1218818555]
+position = Vector2(89.48387, 40.203423)
+scale = Vector2(0.87741935, 0.89923954)
+curve = SubResource("Curve2D_yqjtg")
+
+[node name="SpawnPath" type="PathFollow2D" parent="Path2D" unique_id=784198009]
+unique_name_in_owner = true
+position = Vector2(-200, -127)
+rotation = 0.0021505344
+
+[node name="Timer" type="Timer" parent="." unique_id=158092823]
+wait_time = 3.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
