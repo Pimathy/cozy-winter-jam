@@ -4,22 +4,22 @@ const ENEMY = preload("res://scenes/enemy.tscn")
 
 var allEnemies = {}
 
-func _physics_process(delta):
-	# var answer = %AnswerZone.getText()
-	var answer = "A"
+func _physics_process(_delta):
+	var answer = %AnswerZone.get_text()
 	var enemyList = %ShootArea.get_overlapping_bodies()
 
 	for enemy in enemyList:
-		if enemy.has_method("die") && "A" == answer:
+		if enemy.has_method("die") &&  answer == enemy.get_answer():
 			shoot(enemy)
-			# %AnswerZone.resetText()
+			$Tree.next_phase()
+			
+			%AnswerZone.resetText()
 
 func shoot(enemy):
 	remove_enemy(enemy)
 
 func appear_enemy():
 	var new_enemy = ENEMY.instantiate()
-	print("new enemy: ", new_enemy)
 	new_enemy.connect("dead", _on_enemy_death)
 	%SpawnPath.progress_ratio=randf()
 	new_enemy.global_position = %SpawnPath.global_position
@@ -37,5 +37,7 @@ func remove_enemy(enemy):
 			allEnemies.erase(enemy)
 	
 func _on_timer_timeout() -> void:
-	print("timeout")
 	appear_enemy()
+
+func _on_tree_tree_death() -> void:
+	pass #TO DO

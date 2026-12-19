@@ -8,9 +8,9 @@ radius = 391.02045
 
 [sub_resource type="Curve2D" id="Curve2D_yqjtg"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -200, -127, 0, 0, 0, 0, 730, -125, 0, 0, 0, 0, 730, 399, 0, 0, 0, 0, -197, 398, 0, 0, 0, 0, -199, -104, 0, 0, 0, 0, -200, -127)
+"points": PackedVector2Array(0, 0, 0, 0, -200, -127, 0, 0, 0, 0, 730, -125, 0, 0, 0, 0, 730, 399, 0, 0, 0, 0, 265, 397.88797, 0, 0, 0, 0, -197, 398, 0, 0, 0, 0, -199, -104, 0, 0, 0, 0, -200, -127)
 }
-point_count = 6
+point_count = 7
 
 [node name="GameScene" type="Node2D" unique_id=1821509450]
 script = ExtResource("1_uwrxv")
@@ -27,8 +27,8 @@ position = Vector2(320, 180)
 shape = SubResource("CircleShape2D_vplca")
 
 [node name="Path2D" type="Path2D" parent="." unique_id=1218818555]
-position = Vector2(89.48387, 40.203423)
-scale = Vector2(0.87741935, 0.89923954)
+position = Vector2(89.48387, 47.20531)
+scale = Vector2(0.87741935, 0.9543726)
 curve = SubResource("Curve2D_yqjtg")
 
 [node name="SpawnPath" type="PathFollow2D" parent="Path2D" unique_id=784198009]
@@ -40,4 +40,10 @@ rotation = 0.0021505344
 wait_time = 3.0
 autostart = true
 
+[node name="AnswerZone" type="LineEdit" parent="." unique_id=1715669967]
+unique_name_in_owner = true
+offset_right = 68.5
+offset_bottom = 31.0
+
+[connection signal="tree_death" from="Tree" to="." method="_on_tree_tree_death"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

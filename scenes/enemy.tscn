@@ -44,3 +44,7 @@ sprite_frames = SubResource("SpriteFrames_c4w8v")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968522521]
 position = Vector2(1, 0)
 shape = SubResource("CapsuleShape2D_xwavj")
+
+[node name="Question" type="Label" parent="." unique_id=1336114051]
+offset_right = 40.0
+offset_bottom = 23.0
