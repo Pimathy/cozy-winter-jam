@@ -10,11 +10,12 @@
 * Date: from December 18th 2026 to December 20rd 2026
 
 ## Controls
+* Keyboard
 
 ## Built With
 * Engine : Godot
 * Languages : GDScript
-* Tools : Ibis Paint
+* Tools : Ibis Paint X, Soundtrap
 
 
 ## Team
