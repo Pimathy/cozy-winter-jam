@@ -12,8 +12,11 @@ func _ready():
 	$GameOver.visible = false
 	$Victory.visible = false
 	
+	$AnswerZone.grab_focus()
+	
 	# Make buttons get big when mouse enters and get back to normal size when mouse leaves
-	for btn in $GameOver/VBoxContainer/Buttons.get_children():
+	var buttons = $GameOver/VBoxContainer/Buttons.get_children() + $Victory/VBoxContainer/Buttons.get_children()
+	for btn in buttons:
 		btn.pivot_offset = btn.size / 2.0
 		btn.mouse_entered.connect(_on_button_mouse_entered.bind(btn))
 		btn.mouse_exited.connect(_on_button_mouse_exited.bind(btn))

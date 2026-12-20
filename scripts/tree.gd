@@ -33,6 +33,7 @@ func next_phase():
 			icon.play("state3")
 		&"state3":
 			icon.play("state4")
+			get_parent().nbAnswers += 1
 		_:
 			pass
 

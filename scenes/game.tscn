@@ -3,10 +3,13 @@
 [ext_resource type="Script" uid="uid://jurdifax5b7x" path="res://scripts/game.gd" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://blshvevg6xxm" path="res://scenes/tree.tscn" id="2_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://cahtdw1g7441a" path="res://assets/images/GameOver.png" id="3_lbhrr"]
-[ext_resource type="Texture2D" uid="uid://dg04npehe7eq7" path="res://assets/images/title.png" id="3_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://cs3xdgufhvdjw" path="res://assets/images/home_button.png" id="4_p57ef"]
 [ext_resource type="Texture2D" uid="uid://qtouebhsh3pd" path="res://assets/images/restart_button.png" id="5_u5sy4"]
+[ext_resource type="Texture2D" uid="uid://binx2vge7nshh" path="res://assets/images/victory.png" id="7_gee14"]
 [ext_resource type="AudioStream" uid="uid://6olq5quwt4j7" path="res://assets/musics/game_music_start.wav" id="7_u5sy4"]
+[ext_resource type="AudioStream" uid="uid://dvkbdaa8ldall" path="res://assets/musics/game_over_music.wav" id="7_vtaks"]
+[ext_resource type="AudioStream" uid="uid://3fs1ehxilj1h" path="res://assets/musics/winner_music.wav" id="8_0tnpc"]
+[ext_resource type="Texture2D" uid="uid://drfb5sgclhjuv" path="res://assets/images/background.png" id="8_gee14"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vplca"]
 radius = 391.02045
@@ -17,8 +20,17 @@ _data = {
 }
 point_count = 7
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gee14"]
+bg_color = Color(0.17057051, 0.16651894, 0.17057051, 1)
+
 [node name="GameScene" type="Node2D" unique_id=1821509450]
 script = ExtResource("1_uwrxv")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=588792355]
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("8_gee14")
+expand_mode = 1
 
 [node name="Tree" parent="." unique_id=155046997 instance=ExtResource("2_yqjtg")]
 z_index = 120
@@ -51,6 +63,7 @@ offset_left = 235.0
 offset_top = 9.0
 offset_right = 414.0
 offset_bottom = 40.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_gee14")
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=2073359607]
 process_mode = 3
@@ -115,6 +128,7 @@ icon_alignment = 1
 expand_icon = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="GameOver" unique_id=23944403]
+stream = ExtResource("7_vtaks")
 
 [node name="Victory" type="CanvasLayer" parent="." unique_id=439333262]
 process_mode = 3
@@ -126,10 +140,60 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_lnu2h")
+texture = ExtResource("7_gee14")
 expand_mode = 1
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Victory" unique_id=349170267]
+stream = ExtResource("8_0tnpc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Victory" unique_id=1841663887]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 123.0
+offset_right = -380.0
+offset_bottom = -91.46069
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.82299405, 0.85567176)
+
+[node name="Label" type="Label" parent="Victory/VBoxContainer" unique_id=2051705575]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/line_spacing = 3
+theme_override_constants/paragraph_spacing = 0
+text = "Game Over"
+
+[node name="Buttons" type="VBoxContainer" parent="Victory/VBoxContainer" unique_id=1408735687]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="Control" type="Control" parent="Victory/VBoxContainer/Buttons" unique_id=1127588620]
+layout_mode = 2
+
+[node name="RestartButton" type="Button" parent="Victory/VBoxContainer/Buttons" unique_id=2031960620]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+icon = ExtResource("5_u5sy4")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="HomePageButton" type="Button" parent="Victory/VBoxContainer/Buttons" unique_id=732830289]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+icon = ExtResource("4_p57ef")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=324482870]
 stream = ExtResource("7_u5sy4")
@@ -138,3 +202,5 @@ stream = ExtResource("7_u5sy4")
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="GameOver/VBoxContainer/Buttons/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="GameOver/VBoxContainer/Buttons/HomePageButton" to="." method="_on_home_page_button_pressed"]
+[connection signal="pressed" from="Victory/VBoxContainer/Buttons/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="Victory/VBoxContainer/Buttons/HomePageButton" to="." method="_on_home_page_button_pressed"]
