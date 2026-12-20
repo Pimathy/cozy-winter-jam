@@ -6,7 +6,15 @@ var allEnemies = {}
 var nbAnswers = 0
 
 func _ready():
+	await get_tree().process_frame
+	
 	$GameOver.visible = false
+	$Victory.visible = false
+	
+	for btn in $GameOver/VBoxContainer/Buttons.get_children():
+		btn.pivot_offset = btn.size / 2.0
+		btn.mouse_entered.connect(_on_button_mouse_entered.bind(btn))
+		btn.mouse_exited.connect(_on_button_mouse_exited.bind(btn))
 
 func _physics_process(_delta):
 	var answer = %AnswerZone.get_text()
@@ -79,3 +87,10 @@ func _on_restart_button_pressed() -> void:
 func _on_home_page_button_pressed() -> void:
 	get_tree().paused = false
 	SceneManager.on_menu_pressed()
+
+
+func _on_button_mouse_entered(sender: Button) -> void:
+	sender.scale = Vector2(1.1, 1.1)
+
+func _on_button_mouse_exited(sender: Button) -> void:
+	sender.scale = Vector2(1.0, 1.0)

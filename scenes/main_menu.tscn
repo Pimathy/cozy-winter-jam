@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://ptf4qfptnyxy"]
 
 [ext_resource type="Script" uid="uid://esuuycmts385" path="res://scripts/main_menu.gd" id="1_ekxnf"]
-[ext_resource type="Texture2D" uid="uid://0lwqxjaesqe3" path="res://assets/images/title.png" id="3_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://d13lsnjq76c4p" path="res://assets/images/start_button.png" id="3_8ln24"]
+[ext_resource type="Texture2D" uid="uid://dg04npehe7eq7" path="res://assets/images/title.png" id="3_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://b2ojvc8qxf42h" path="res://assets/images/options_button.png" id="4_rtw2f"]
+[ext_resource type="Texture2D" uid="uid://dglr5ladhq7id" path="res://assets/images/quit_button.png" id="5_oa1go"]
 
 [node name="MainMenu" type="Control" unique_id=571709710]
 layout_mode = 3
@@ -50,17 +53,20 @@ alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 45)
 layout_mode = 2
-text = "Start"
+icon = ExtResource("3_8ln24")
+flat = true
 
 [node name="OptionsButton" type="Button" parent="MarginContainer/VBoxContainer/Buttons" unique_id=509678299]
 custom_minimum_size = Vector2(400, 45)
 layout_mode = 2
-text = "Options"
+icon = ExtResource("4_rtw2f")
+flat = true
 
 [node name="QuitButton" type="Button" parent="MarginContainer/VBoxContainer/Buttons" unique_id=1045134]
 custom_minimum_size = Vector2(400, 45)
 layout_mode = 2
-text = "Quit"
+icon = ExtResource("5_oa1go")
+flat = true
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Buttons/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Buttons/OptionsButton" to="." method="_on_options_button_pressed"]
