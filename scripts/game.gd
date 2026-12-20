@@ -14,10 +14,17 @@ func _physics_process(_delta):
 	for enemy in enemyList:
 		# if the ennemi is a star (have the function die = only star)
 		# and if the answer of the question is correct one 
-		if enemy.has_method("die") &&  answer == enemy.get_answer():
+		if enemy.has_method("die_success") &&  answer == enemy.get_answer():
+			enemy.die_success()
 			$Tree.next_phase()
 			%AnswerZone.text = ""
+			break
 
+func victory():
+	var tree = get_node("Tree")
+	tree.get_parent().remove_child(tree)
+	get_node("Victory").add_child(tree)
+	$Victory.visible = true
 
 func appear_enemy():
 	var new_enemy = ENEMY.instantiate()

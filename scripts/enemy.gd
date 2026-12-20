@@ -23,9 +23,13 @@ func _physics_process(_delta):
 	velocity = direction * ENEMY_SPEED
 	move_and_slide()
 
-func die():
+func die_fail():
 	icon.play("failed")
 	await get_tree().create_timer(0.5).timeout
+	queue_free()
+	dead.emit(self)
+	
+func die_success():
 	queue_free()
 	dead.emit(self)
 	

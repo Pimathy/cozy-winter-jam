@@ -12,13 +12,13 @@ func _ready():
 	icon.play("state0")
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.has_method("die"):
+	if body.has_method("die_fail"):
 		hp -= 1
 		
 		if hp <= 0 :
 			tree_death.emit()
 		
-		body.die()
+		body.die_fail()
 		
 func next_phase():
 	match icon.animation:
@@ -30,6 +30,7 @@ func next_phase():
 			icon.play("state3")
 		&"state3":
 			icon.play("state4")
+			get_parent().victory()
 		_:
 			pass
 
