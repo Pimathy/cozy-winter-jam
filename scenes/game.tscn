@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ci56iy28htlco"]
 
-[ext_resource type="Script" uid="uid://jurdifax5b7x" path="res://scripts/game.gd" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://cye3paij83nwd" path="res://scripts/game.gd" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://blshvevg6xxm" path="res://scenes/tree.tscn" id="2_yqjtg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vplca"]
@@ -20,7 +20,6 @@ position = Vector2(320, 180)
 
 [node name="ShootArea" type="Area2D" parent="." unique_id=827468425]
 unique_name_in_owner = true
-visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ShootArea" unique_id=1370548493]
 position = Vector2(320, 180)
@@ -44,6 +43,53 @@ autostart = true
 unique_name_in_owner = true
 offset_right = 68.5
 offset_bottom = 31.0
+
+[node name="GameOver" type="CanvasLayer" parent="." unique_id=2073359607]
+visible = false
+
+[node name="TextureRect" type="TextureRect" parent="GameOver" unique_id=465626734]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOver" unique_id=2056856829]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="GameOver/VBoxContainer" unique_id=1268029096]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/line_spacing = 3
+theme_override_constants/paragraph_spacing = 0
+text = "Game Over"
+
+[node name="Buttons" type="VBoxContainer" parent="GameOver/VBoxContainer" unique_id=2114992264]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="Control" type="Control" parent="GameOver/VBoxContainer/Buttons" unique_id=421156060]
+layout_mode = 2
+
+[node name="RestartButton" type="Button" parent="GameOver/VBoxContainer/Buttons" unique_id=843110904]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Restart"
+
+[node name="HomePageButton" type="Button" parent="GameOver/VBoxContainer/Buttons" unique_id=1563255632]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Home Page"
 
 [connection signal="tree_death" from="Tree" to="." method="_on_tree_tree_death"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

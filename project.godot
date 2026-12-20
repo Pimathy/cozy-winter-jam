@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-SceneManager="*uid://bahyyuv18c6j3"
+SceneManager="*uid://iup7ecqallg"
 
 [display]
 

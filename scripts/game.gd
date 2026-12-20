@@ -4,26 +4,29 @@ const ENEMY = preload("res://scenes/enemy.tscn")
 
 var allEnemies = {}
 
+func _ready():
+	$GameOver.visible = false
+
 func _physics_process(_delta):
 	var answer = %AnswerZone.get_text()
 	var enemyList = %ShootArea.get_overlapping_bodies()
 
 	for enemy in enemyList:
+		# if the ennemi is a star (have the function die = only star)
+		# and if the answer of the question is correct one 
 		if enemy.has_method("die") &&  answer == enemy.get_answer():
-			shoot(enemy)
 			$Tree.next_phase()
-			
 			%AnswerZone.resetText()
 
-func shoot(enemy):
-	remove_enemy(enemy)
 
 func appear_enemy():
 	var new_enemy = ENEMY.instantiate()
 	new_enemy.connect("dead", _on_enemy_death)
+	
 	%SpawnPath.progress_ratio=randf()
 	new_enemy.global_position = %SpawnPath.global_position
 	add_child(new_enemy)
+	
 	var key = str(allEnemies.size())
 	allEnemies[key] = new_enemy
 	
@@ -40,4 +43,6 @@ func _on_timer_timeout() -> void:
 	appear_enemy()
 
 func _on_tree_tree_death() -> void:
-	pass #TO DO
+	# quand signal tree_death affichage game over (perd tous les pv)
+	$GameOver.visible = true
+	# Change music -> TO DO

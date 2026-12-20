@@ -1,0 +1,5 @@
+Quelle est la capitale de la France ?,Paris
+Combien font 2 + 2 ?,4
+Quelle couleur est le ciel par beau temps ?,Bleu
+Quel animal miaule ?,Chat
+Combien de jours dans une semaine ?,7

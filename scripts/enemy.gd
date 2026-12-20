@@ -5,7 +5,7 @@ extends CharacterBody2D
 
 const ENEMY_SPEED = 50
 var answerQuestions = {}
-var text_file_path #TO DO
+var text_file_path = "res://assets/texts/questions.txt"
 
 signal dead
 
@@ -30,15 +30,30 @@ func die():
 	dead.emit(self)
 	
 func get_answer():
-	# return answerQuestions[$Question.text]
-	pass # TO DO
+	return answerQuestions[$Question.text]
 
 func set_question():
-	# $Question.text = pick_random(answerQuestions)
-	pass # TO DO
+	$Question.text = pick_random(answerQuestions)
 
 func pick_random(dict: Dictionary):
 	return dict.keys().pick_random()
 
+## Lit un fichier "question,réponse" (une paire par ligne)
+## renvoie {question: réponse}
 func create_dict(file_path):
-	pass # TO DO
+	var dict = {}
+	var file = FileAccess.open(file_path, FileAccess.READ)
+	
+	if file == null:
+		return dict
+	
+	while not file.eof_reached():
+		var line = file.get_line().strip_edges()
+		
+		if line.is_empty():
+			continue
+		# coupe que pour un seul separateur par ligne (,)
+		var parts = line.split(",", true, 1)
+		if parts.size() == 2:
+			dict[parts[0].strip_edges()] = parts[1].strip_edges()
+	return dict
