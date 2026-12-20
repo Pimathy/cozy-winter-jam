@@ -74,6 +74,20 @@ height = 104.0
 radius = 22.0
 height = 106.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vplca"]
+bg_color = Color(0, 0.4509804, 0.22745098, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_viusy"]
+bg_color = Color(0.76862746, 0.039215688, 0.2, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
 [node name="Tree" type="CharacterBody2D" unique_id=1598519466]
 script = ExtResource("1_vplca")
 
@@ -90,5 +104,27 @@ shape = SubResource("CapsuleShape2D_vplca")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1193120520]
 position = Vector2(-1, 1)
 shape = SubResource("CapsuleShape2D_viusy")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1574835616]
+offset_left = -44.0
+offset_top = 58.0
+offset_right = 44.0
+offset_bottom = 72.0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/background = SubResource("StyleBoxFlat_vplca")
+theme_override_styles/fill = SubResource("StyleBoxFlat_viusy")
+show_percentage = false
+
+[node name="Label" type="Label" parent="HealthBar" unique_id=1374645628]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 11
+text = "x/5"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

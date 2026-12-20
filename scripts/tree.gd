@@ -10,10 +10,15 @@ signal tree_death
 func _ready():
 	hp = MAX_HP
 	icon.play("state0")
+	$HealthBar.max_value = MAX_HP
+	$HealthBar.value = hp
+	$HealthBar/Label.text = str(hp)+"/"+str(MAX_HP)
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.has_method("die_fail"):
 		hp -= 1
+		$HealthBar.value = hp
+		$HealthBar/Label.text = str(hp)+"/"+str(MAX_HP)
 		
 		if hp <= 0 :
 			tree_death.emit()
@@ -36,3 +41,4 @@ func next_phase():
 
 func reset_life():
 	hp = MAX_HP
+	$HealthBar.value = hp
