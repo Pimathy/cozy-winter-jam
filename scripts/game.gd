@@ -28,14 +28,14 @@ func _physics_process(_delta):
 	for enemy in enemyList:
 		# if the ennemi is a star (have the function die = only star)
 		# and if the answer of the question is correct one 
-		if enemy.has_method("die_success") &&  answer == enemy.get_answer():
+		if enemy.has_method("die_success") &&  answer.to_lower() == enemy.get_answer():
 			enemy.die_success()
 			$Tree.next_phase()
 			%AnswerZone.text = ""
 			nbAnswers += 1
 			break
 	
-	if nbAnswers == 5 && $Tree.hp > 0 :
+	if nbAnswers >= 5 && $Tree.hp > 0 :
 		victory()
 
 func victory():
@@ -99,7 +99,15 @@ func reset_game():
 
 func _on_restart_button_pressed() -> void:
 	reset_game()
-	$Tree.reset_life()
+	if $Tree:
+		$Tree.reset_life()
+	else:
+		var tree = get_node("Victory").get_node("Tree")
+		tree.get_parent().remove_child(tree)
+		get_node("Victory").get_parent().add_child(tree)
+		tree.reset_life()
+		tree.get_node("HealthBar").visible = true
+		
 	get_tree().paused = false
 
 func _on_home_page_button_pressed() -> void:

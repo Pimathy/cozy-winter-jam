@@ -1,5 +1,10 @@
-Quelle est la capitale de la France ?,Paris
-Combien font 2 + 2 ?,4
-Quelle couleur est le ciel par beau temps ?,Bleu
-Quel animal miaule ?,Chat
-Combien de jours dans une semaine ?,7
+Chrismas month ?,December
+Santa's drink?,Milk
+Santa's snack?,Cookie
+Famous reindeer's name?,Rudolph
+Makes Santa's toys?,Elf 
+Santa's color?,Red
+Built from snow?, Snowman
+Christmas day?,25
+Hung on fireplace?,Stocking
+At the top of christmas tree?,Star

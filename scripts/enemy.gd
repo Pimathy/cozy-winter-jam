@@ -3,7 +3,7 @@ extends CharacterBody2D
 @onready var player = get_parent().get_node("Tree") # replace with player node in the game 
 @onready var icon = $AnimatedSprite2D
 
-const ENEMY_SPEED = 50
+const ENEMY_SPEED = 30
 var answerQuestions = {}
 var text_file_path = "res://assets/texts/questions.txt"
 
