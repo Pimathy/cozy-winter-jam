@@ -4,14 +4,25 @@ extends CharacterBody2D
 @onready var icon = $AnimatedSprite2D
 
 const ENEMY_SPEED = 30
-var answerQuestions = {}
+var answerQuestions = {
+		"Christmas month ?": "December",
+		"Santa\'s drink?": "Milk",
+		"Santa\'s snack?": "Cookie",
+		"Famous reindeer\'s name?": "Rudolph",
+		"Makes Santa\'s toys?": "Elf",
+		"Santa\'s color?": "Red",
+		"Built from snow?": "Snowman",
+		"Christmas day?": "25",
+		"Hung on fireplace?": "Stocking",
+		"At the top of christmas tree?": "Star"
+	}
 var text_file_path = "res://assets/texts/questions.txt"
 
 signal dead
 
 func _ready():
 	icon.play("default")
-	answerQuestions = create_dict(text_file_path)
+	# answerQuestions = create_dict(text_file_path)
 	set_question()
 
 func _physics_process(_delta):	
@@ -48,7 +59,7 @@ func create_dict(file_path):
 	var dict = {}
 	var file = FileAccess.open(file_path, FileAccess.READ)
 	
-	if file == null:
+	if !file:
 		return dict
 	
 	while not file.eof_reached():
