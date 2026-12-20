@@ -8,9 +8,11 @@ var nbAnswers = 0
 func _ready():
 	await get_tree().process_frame
 	
+	$AudioStreamPlayer2D.play()
 	$GameOver.visible = false
 	$Victory.visible = false
 	
+	# Make buttons get big when mouse enters and get back to normal size when mouse leaves
 	for btn in $GameOver/VBoxContainer/Buttons.get_children():
 		btn.pivot_offset = btn.size / 2.0
 		btn.mouse_entered.connect(_on_button_mouse_entered.bind(btn))
@@ -40,6 +42,7 @@ func victory():
 	tree.get_parent().remove_child(tree)
 	get_node("Victory").add_child(tree)
 	$Victory.visible = true
+	$Victory/AudioStreamPlayer2D.play()
 
 func appear_enemy():
 	var new_enemy = ENEMY.instantiate()
@@ -68,16 +71,28 @@ func _on_tree_tree_death() -> void:
 	# quand signal tree_death affichage game over (perd tous les pv)
 	$GameOver.visible = true
 	get_tree().paused = true
-	# Change music -> TO DO
+	$GameOver/AudioStreamPlayer2D.play()
 
 func reset_game():
+	# Remove all enemies
 	if allEnemies.size() > 0:
 		for i in allEnemies.keys():
 			if is_instance_valid(allEnemies[i]) and allEnemies[i].has_method("die_success"):
 				allEnemies[i].die_success()
-	
+	# Hide screens
 	$GameOver.visible = false
+	$Victory.visible = false
+	
+	# Reset number of answers given
 	nbAnswers = 0
+	
+	# Reset all music
+	AudioManager.music_player.stop()
+	$AudioStreamPlayer2D.stop()
+	$GameOver/AudioStreamPlayer2D.stop()
+	$Victory/AudioStreamPlayer2D.stop()
+	# Start the game music again
+	$AudioStreamPlayer2D.play(0.0)
 
 func _on_restart_button_pressed() -> void:
 	reset_game()
@@ -86,8 +101,8 @@ func _on_restart_button_pressed() -> void:
 
 func _on_home_page_button_pressed() -> void:
 	get_tree().paused = false
+	$GameOver/AudioStreamPlayer2D.stop()
 	SceneManager.on_menu_pressed()
-
 
 func _on_button_mouse_entered(sender: Button) -> void:
 	sender.scale = Vector2(1.1, 1.1)
