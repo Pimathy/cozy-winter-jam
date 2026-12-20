@@ -30,7 +30,7 @@ func die():
 	dead.emit(self)
 	
 func get_answer():
-	return answerQuestions[$Question.text]
+	return answerQuestions[$Question.text].to_lower()
 
 func set_question():
 	$Question.text = pick_random(answerQuestions)

@@ -16,7 +16,7 @@ func _physics_process(_delta):
 		# and if the answer of the question is correct one 
 		if enemy.has_method("die") &&  answer == enemy.get_answer():
 			$Tree.next_phase()
-			%AnswerZone.resetText()
+			%AnswerZone.text = ""
 
 
 func appear_enemy():
