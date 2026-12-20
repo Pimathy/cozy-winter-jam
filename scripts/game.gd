@@ -3,6 +3,7 @@ extends Node2D
 const ENEMY = preload("res://scenes/enemy.tscn")
 
 var allEnemies = {}
+var nbAnswers = 0
 
 func _ready():
 	$GameOver.visible = false
@@ -18,10 +19,16 @@ func _physics_process(_delta):
 			enemy.die_success()
 			$Tree.next_phase()
 			%AnswerZone.text = ""
+			nbAnswers += 1
 			break
+	
+	if nbAnswers == 5 && $Tree.hp > 0 :
+		victory()
 
 func victory():
+	get_tree().paused = true
 	var tree = get_node("Tree")
+	tree.get_node("HealthBar").visible = false
 	tree.get_parent().remove_child(tree)
 	get_node("Victory").add_child(tree)
 	$Victory.visible = true
@@ -52,4 +59,23 @@ func _on_timer_timeout() -> void:
 func _on_tree_tree_death() -> void:
 	# quand signal tree_death affichage game over (perd tous les pv)
 	$GameOver.visible = true
+	get_tree().paused = true
 	# Change music -> TO DO
+
+func reset_game():
+	if allEnemies.size() > 0:
+		for i in allEnemies.keys():
+			if is_instance_valid(allEnemies[i]) and allEnemies[i].has_method("die_success"):
+				allEnemies[i].die_success()
+	
+	$GameOver.visible = false
+	nbAnswers = 0
+
+func _on_restart_button_pressed() -> void:
+	reset_game()
+	$Tree.reset_life()
+	get_tree().paused = false
+
+func _on_home_page_button_pressed() -> void:
+	get_tree().paused = false
+	SceneManager.on_menu_pressed()

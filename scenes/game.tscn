@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://jurdifax5b7x" path="res://scripts/game.gd" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://blshvevg6xxm" path="res://scenes/tree.tscn" id="2_yqjtg"]
+[ext_resource type="Texture2D" uid="uid://cahtdw1g7441a" path="res://assets/images/GameOver.png" id="3_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://dg04npehe7eq7" path="res://assets/images/title.png" id="3_lnu2h"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vplca"]
@@ -49,6 +50,7 @@ offset_right = 414.0
 offset_bottom = 40.0
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=2073359607]
+process_mode = 3
 visible = false
 
 [node name="TextureRect" type="TextureRect" parent="GameOver" unique_id=465626734]
@@ -57,15 +59,23 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("3_lbhrr")
+expand_mode = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="GameOver" unique_id=2056856829]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 140.0
+offset_right = -378.0
+offset_bottom = -74.46069
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.82299405, 0.85567176)
 
 [node name="Label" type="Label" parent="GameOver/VBoxContainer" unique_id=1268029096]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/line_spacing = 3
@@ -96,6 +106,7 @@ size_flags_vertical = 4
 text = "Home Page"
 
 [node name="Victory" type="CanvasLayer" parent="." unique_id=439333262]
+process_mode = 3
 visible = false
 
 [node name="TextureRect" type="TextureRect" parent="Victory" unique_id=1903538946]
@@ -109,3 +120,5 @@ expand_mode = 1
 
 [connection signal="tree_death" from="Tree" to="." method="_on_tree_tree_death"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="GameOver/VBoxContainer/Buttons/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="GameOver/VBoxContainer/Buttons/HomePageButton" to="." method="_on_home_page_button_pressed"]
